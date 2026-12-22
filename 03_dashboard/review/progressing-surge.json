@@ -1,0 +1,295 @@
+{
+  "run_id": "e81a8942-3f40-4125-926f-c42f7dc05b8c",
+  "scenario": "progressing-surge",
+  "observed_start": "2026-11-22T17:23:25.327728Z",
+  "source": "recorded simulation",
+  "source_directory": "02_backend/data/simulation_runs/postmerge-903e294b-870b-44b5-bb3e-9699d476a3f1/progressing-surge",
+  "counts": {
+    "readings": 18,
+    "transitions": 9,
+    "previews": 9
+  },
+  "frames": [
+    {
+      "label": "All nodes at baseline",
+      "offset_seconds": 0,
+      "stations": [
+        {
+          "node_id": "SENSOR_01",
+          "water_depth_m": 0.2,
+          "observed_at": "2026-11-22T17:23:25.327728Z",
+          "source": "simulated",
+          "alert_level": "GREEN",
+          "alert_reason": "Depth 0.200 m gives GREEN under prototype depth thresholds.",
+          "data_status": "fresh"
+        },
+        {
+          "node_id": "SENSOR_02",
+          "water_depth_m": 0.25,
+          "observed_at": "2026-11-22T17:23:25.327728Z",
+          "source": "simulated",
+          "alert_level": "GREEN",
+          "alert_reason": "Depth 0.250 m gives GREEN under prototype depth thresholds.",
+          "data_status": "fresh"
+        },
+        {
+          "node_id": "SENSOR_03",
+          "water_depth_m": 0.15,
+          "observed_at": "2026-11-22T17:23:25.327728Z",
+          "source": "simulated",
+          "alert_level": "GREEN",
+          "alert_reason": "Depth 0.150 m gives GREEN under prototype depth thresholds.",
+          "data_status": "fresh"
+        }
+      ],
+      "previews": []
+    },
+    {
+      "label": "Upstream advisory",
+      "offset_seconds": 30,
+      "stations": [
+        {
+          "node_id": "SENSOR_01",
+          "water_depth_m": 0.85,
+          "observed_at": "2026-11-22T17:23:55.327728Z",
+          "source": "simulated",
+          "alert_level": "YELLOW",
+          "alert_reason": "Depth 0.850 m gives YELLOW under prototype depth thresholds.",
+          "data_status": "fresh"
+        },
+        {
+          "node_id": "SENSOR_02",
+          "water_depth_m": 0.25,
+          "observed_at": "2026-11-22T17:23:55.327728Z",
+          "source": "simulated",
+          "alert_level": "GREEN",
+          "alert_reason": "Depth 0.250 m gives GREEN under prototype depth thresholds.",
+          "data_status": "fresh"
+        },
+        {
+          "node_id": "SENSOR_03",
+          "water_depth_m": 0.15,
+          "observed_at": "2026-11-22T17:23:55.327728Z",
+          "source": "simulated",
+          "alert_level": "GREEN",
+          "alert_reason": "Depth 0.150 m gives GREEN under prototype depth thresholds.",
+          "data_status": "fresh"
+        }
+      ],
+      "previews": [
+        {
+          "event_id": 1,
+          "node_id": "SENSOR_01",
+          "previous_level": "GREEN",
+          "new_level": "YELLOW",
+          "observed_at": "2026-11-22T17:23:55.327728Z",
+          "text": "STREAM PROTOTYPE | DRY RUN - NO MESSAGE SENT\nGREEN -> YELLOW | SENSOR_01\nLocation: Rachenahalli Lake Sluice Outlet\nEvent depth: 0.85 m\nReason: Depth 0.850 m gives YELLOW under prototype depth thresholds.\nSource: simulated | Current data: fresh\nObserved (UTC): 2026-11-22T17:23:55.327728Z\nEvent created (UTC): 2026-11-22T17:23:26.344124Z\nAction: Notify the designated operator and monitor the trend.\nReference: 0bc061ee-74eb-4a8f-8a52-20d620c8d282/1\nPrototype rules; no validated forecast or road-passability claim."
+        }
+      ]
+    },
+    {
+      "label": "Midstream begins rising",
+      "offset_seconds": 60,
+      "stations": [
+        {
+          "node_id": "SENSOR_01",
+          "water_depth_m": 1.25,
+          "observed_at": "2026-11-22T17:24:25.327728Z",
+          "source": "simulated",
+          "alert_level": "ORANGE",
+          "alert_reason": "Depth 1.250 m gives ORANGE under prototype depth thresholds.",
+          "data_status": "fresh"
+        },
+        {
+          "node_id": "SENSOR_02",
+          "water_depth_m": 0.75,
+          "observed_at": "2026-11-22T17:24:25.327728Z",
+          "source": "simulated",
+          "alert_level": "YELLOW",
+          "alert_reason": "Depth 0.750 m gives YELLOW under prototype depth thresholds.",
+          "data_status": "fresh"
+        },
+        {
+          "node_id": "SENSOR_03",
+          "water_depth_m": 0.15,
+          "observed_at": "2026-11-22T17:24:25.327728Z",
+          "source": "simulated",
+          "alert_level": "GREEN",
+          "alert_reason": "Depth 0.150 m gives GREEN under prototype depth thresholds.",
+          "data_status": "fresh"
+        }
+      ],
+      "previews": [
+        {
+          "event_id": 2,
+          "node_id": "SENSOR_01",
+          "previous_level": "YELLOW",
+          "new_level": "ORANGE",
+          "observed_at": "2026-11-22T17:24:25.327728Z",
+          "text": "STREAM PROTOTYPE | DRY RUN - NO MESSAGE SENT\nYELLOW -> ORANGE | SENSOR_01\nLocation: Rachenahalli Lake Sluice Outlet\nEvent depth: 1.25 m\nReason: Depth 1.250 m gives ORANGE under prototype depth thresholds.\nSource: simulated | Current data: fresh\nObserved (UTC): 2026-11-22T17:24:25.327728Z\nEvent created (UTC): 2026-11-22T17:23:27.334699Z\nAction: Prepare the agreed local response and check current conditions.\nReference: 0bc061ee-74eb-4a8f-8a52-20d620c8d282/2\nPrototype rules; no validated forecast or road-passability claim."
+        },
+        {
+          "event_id": 3,
+          "node_id": "SENSOR_02",
+          "previous_level": "GREEN",
+          "new_level": "YELLOW",
+          "observed_at": "2026-11-22T17:24:25.327728Z",
+          "text": "STREAM PROTOTYPE | DRY RUN - NO MESSAGE SENT\nGREEN -> YELLOW | SENSOR_02\nLocation: Dasarahalli Mid-Reach Culvert\nEvent depth: 0.75 m\nReason: Depth 0.750 m gives YELLOW under prototype depth thresholds.\nSource: simulated | Current data: fresh\nObserved (UTC): 2026-11-22T17:24:25.327728Z\nEvent created (UTC): 2026-11-22T17:23:27.341145Z\nAction: Notify the designated operator and monitor the trend.\nReference: 0bc061ee-74eb-4a8f-8a52-20d620c8d282/3\nPrototype rules; no validated forecast or road-passability claim."
+        }
+      ]
+    },
+    {
+      "label": "Downstream advisory",
+      "offset_seconds": 90,
+      "stations": [
+        {
+          "node_id": "SENSOR_01",
+          "water_depth_m": 1.65,
+          "observed_at": "2026-11-22T17:24:55.327728Z",
+          "source": "simulated",
+          "alert_level": "RED",
+          "alert_reason": "Depth 1.650 m gives RED under prototype depth thresholds.",
+          "data_status": "fresh"
+        },
+        {
+          "node_id": "SENSOR_02",
+          "water_depth_m": 1.25,
+          "observed_at": "2026-11-22T17:24:55.327728Z",
+          "source": "simulated",
+          "alert_level": "ORANGE",
+          "alert_reason": "Depth 1.250 m gives ORANGE under prototype depth thresholds.",
+          "data_status": "fresh"
+        },
+        {
+          "node_id": "SENSOR_03",
+          "water_depth_m": 0.9,
+          "observed_at": "2026-11-22T17:24:55.327728Z",
+          "source": "simulated",
+          "alert_level": "YELLOW",
+          "alert_reason": "Depth 0.900 m gives YELLOW under prototype depth thresholds.",
+          "data_status": "fresh"
+        }
+      ],
+      "previews": [
+        {
+          "event_id": 4,
+          "node_id": "SENSOR_01",
+          "previous_level": "ORANGE",
+          "new_level": "RED",
+          "observed_at": "2026-11-22T17:24:55.327728Z",
+          "text": "STREAM PROTOTYPE | DRY RUN - NO MESSAGE SENT\nORANGE -> RED | SENSOR_01\nLocation: Rachenahalli Lake Sluice Outlet\nEvent depth: 1.65 m\nReason: Depth 1.650 m gives RED under prototype depth thresholds.\nSource: simulated | Current data: fresh\nObserved (UTC): 2026-11-22T17:24:55.327728Z\nEvent created (UTC): 2026-11-22T17:23:28.332045Z\nAction: Escalate immediately to the designated operator using the agreed local response plan.\nReference: 0bc061ee-74eb-4a8f-8a52-20d620c8d282/4\nPrototype rules; no validated forecast or road-passability claim."
+        },
+        {
+          "event_id": 5,
+          "node_id": "SENSOR_02",
+          "previous_level": "YELLOW",
+          "new_level": "ORANGE",
+          "observed_at": "2026-11-22T17:24:55.327728Z",
+          "text": "STREAM PROTOTYPE | DRY RUN - NO MESSAGE SENT\nYELLOW -> ORANGE | SENSOR_02\nLocation: Dasarahalli Mid-Reach Culvert\nEvent depth: 1.25 m\nReason: Depth 1.250 m gives ORANGE under prototype depth thresholds.\nSource: simulated | Current data: fresh\nObserved (UTC): 2026-11-22T17:24:55.327728Z\nEvent created (UTC): 2026-11-22T17:23:28.340511Z\nAction: Prepare the agreed local response and check current conditions.\nReference: 0bc061ee-74eb-4a8f-8a52-20d620c8d282/5\nPrototype rules; no validated forecast or road-passability claim."
+        },
+        {
+          "event_id": 6,
+          "node_id": "SENSOR_03",
+          "previous_level": "GREEN",
+          "new_level": "YELLOW",
+          "observed_at": "2026-11-22T17:24:55.327728Z",
+          "text": "STREAM PROTOTYPE | DRY RUN - NO MESSAGE SENT\nGREEN -> YELLOW | SENSOR_03\nLocation: Manyata Tech Park Boundary / Gate 4\nEvent depth: 0.9 m\nReason: Depth 0.900 m gives YELLOW under prototype depth thresholds.\nSource: simulated | Current data: fresh\nObserved (UTC): 2026-11-22T17:24:55.327728Z\nEvent created (UTC): 2026-11-22T17:23:28.347410Z\nAction: Notify the designated operator and monitor the trend.\nReference: 0bc061ee-74eb-4a8f-8a52-20d620c8d282/6\nPrototype rules; no validated forecast or road-passability claim."
+        }
+      ]
+    },
+    {
+      "label": "Gate 4 warning",
+      "offset_seconds": 120,
+      "stations": [
+        {
+          "node_id": "SENSOR_01",
+          "water_depth_m": 1.65,
+          "observed_at": "2026-11-22T17:25:25.327728Z",
+          "source": "simulated",
+          "alert_level": "RED",
+          "alert_reason": "Depth 1.650 m gives RED under prototype depth thresholds.",
+          "data_status": "fresh"
+        },
+        {
+          "node_id": "SENSOR_02",
+          "water_depth_m": 1.7,
+          "observed_at": "2026-11-22T17:25:25.327728Z",
+          "source": "simulated",
+          "alert_level": "RED",
+          "alert_reason": "Depth 1.700 m gives RED under prototype depth thresholds.",
+          "data_status": "fresh"
+        },
+        {
+          "node_id": "SENSOR_03",
+          "water_depth_m": 1.3,
+          "observed_at": "2026-11-22T17:25:25.327728Z",
+          "source": "simulated",
+          "alert_level": "ORANGE",
+          "alert_reason": "Depth 1.300 m gives ORANGE under prototype depth thresholds.",
+          "data_status": "fresh"
+        }
+      ],
+      "previews": [
+        {
+          "event_id": 7,
+          "node_id": "SENSOR_02",
+          "previous_level": "ORANGE",
+          "new_level": "RED",
+          "observed_at": "2026-11-22T17:25:25.327728Z",
+          "text": "STREAM PROTOTYPE | DRY RUN - NO MESSAGE SENT\nORANGE -> RED | SENSOR_02\nLocation: Dasarahalli Mid-Reach Culvert\nEvent depth: 1.7 m\nReason: Depth 1.700 m gives RED under prototype depth thresholds.\nSource: simulated | Current data: fresh\nObserved (UTC): 2026-11-22T17:25:25.327728Z\nEvent created (UTC): 2026-11-22T17:23:29.353415Z\nAction: Escalate immediately to the designated operator using the agreed local response plan.\nReference: 0bc061ee-74eb-4a8f-8a52-20d620c8d282/7\nPrototype rules; no validated forecast or road-passability claim."
+        },
+        {
+          "event_id": 8,
+          "node_id": "SENSOR_03",
+          "previous_level": "YELLOW",
+          "new_level": "ORANGE",
+          "observed_at": "2026-11-22T17:25:25.327728Z",
+          "text": "STREAM PROTOTYPE | DRY RUN - NO MESSAGE SENT\nYELLOW -> ORANGE | SENSOR_03\nLocation: Manyata Tech Park Boundary / Gate 4\nEvent depth: 1.3 m\nReason: Depth 1.300 m gives ORANGE under prototype depth thresholds.\nSource: simulated | Current data: fresh\nObserved (UTC): 2026-11-22T17:25:25.327728Z\nEvent created (UTC): 2026-11-22T17:23:29.361171Z\nAction: Prepare the agreed local response and check current conditions.\nReference: 0bc061ee-74eb-4a8f-8a52-20d620c8d282/8\nPrototype rules; no validated forecast or road-passability claim."
+        }
+      ]
+    },
+    {
+      "label": "Immediate local critical depth",
+      "offset_seconds": 150,
+      "stations": [
+        {
+          "node_id": "SENSOR_01",
+          "water_depth_m": 1.65,
+          "observed_at": "2026-11-22T17:25:55.327728Z",
+          "source": "simulated",
+          "alert_level": "RED",
+          "alert_reason": "Depth 1.650 m gives RED under prototype depth thresholds.",
+          "data_status": "fresh"
+        },
+        {
+          "node_id": "SENSOR_02",
+          "water_depth_m": 1.7,
+          "observed_at": "2026-11-22T17:25:55.327728Z",
+          "source": "simulated",
+          "alert_level": "RED",
+          "alert_reason": "Depth 1.700 m gives RED under prototype depth thresholds.",
+          "data_status": "fresh"
+        },
+        {
+          "node_id": "SENSOR_03",
+          "water_depth_m": 1.65,
+          "observed_at": "2026-11-22T17:25:55.327728Z",
+          "source": "simulated",
+          "alert_level": "RED",
+          "alert_reason": "Depth 1.650 m gives RED under prototype depth thresholds.",
+          "data_status": "fresh"
+        }
+      ],
+      "previews": [
+        {
+          "event_id": 9,
+          "node_id": "SENSOR_03",
+          "previous_level": "ORANGE",
+          "new_level": "RED",
+          "observed_at": "2026-11-22T17:25:55.327728Z",
+          "text": "STREAM PROTOTYPE | DRY RUN - NO MESSAGE SENT\nORANGE -> RED | SENSOR_03\nLocation: Manyata Tech Park Boundary / Gate 4\nEvent depth: 1.65 m\nReason: Depth 1.650 m gives RED under prototype depth thresholds.\nSource: simulated | Current data: fresh\nObserved (UTC): 2026-11-22T17:25:55.327728Z\nEvent created (UTC): 2026-11-22T17:23:30.357563Z\nAction: Escalate immediately to the designated operator using the agreed local response plan.\nReference: 0bc061ee-74eb-4a8f-8a52-20d620c8d282/9\nPrototype rules; no validated forecast or road-passability claim."
+        }
+      ]
+    }
+  ]
+}

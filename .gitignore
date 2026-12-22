@@ -16,3 +16,7 @@ venv/
 *.qgz~
 *.qgs~
 *.tmp
+
+# Corridor run history
+/output/*.sqlite
+/output/*.sqlite-*

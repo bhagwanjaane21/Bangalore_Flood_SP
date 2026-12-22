@@ -1,0 +1,21 @@
+{
+  "type": "FeatureCollection",
+  "name": "STREAM proposed monitoring checkpoints",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [77.61507, 13.05704]},
+      "properties": {"id": "SENSOR_01", "name": "Rachenahalli Lake Outlet", "position": "Upstream", "thresholds_m": [0.50, 1.00, 1.50], "warning_window_min": [35, 45]}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [77.61806, 13.05292]},
+      "properties": {"id": "SENSOR_02", "name": "Dasarahalli Culvert", "position": "Midstream", "thresholds_m": [0.60, 1.10, 1.60], "warning_window_min": [15, 20]}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [77.61831, 13.04851]},
+      "properties": {"id": "SENSOR_03", "name": "Manyata Gate 4", "position": "Downstream", "thresholds_m": [0.80, 1.20, 1.50], "warning_window_min": [0, 5]}
+    }
+  ]
+}
