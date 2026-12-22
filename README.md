@@ -10,6 +10,21 @@ Repeatable review demonstrations are documented in [simulation scenarios](02_bac
 
 ---
 
+## Corridor simulation dashboard
+
+Install the shared dependencies and start the corridor simulator from the repository root.
+
+```powershell
+python -m pip install -r 02_backend/requirements.txt
+python 02_backend/stream_control.py --port 8765
+```
+
+Open http://127.0.0.1:8765/ for the municipal and commuter atlas. Instruments uses the same server. The original telemetry dashboard runs separately on port 8000 with `python 02_backend/run.py`.
+
+See the [corridor runbook](05_docs_and_reviews/STREAM_CORRIDOR_DEMO.md), [survey guide](01_spatial_data/SURVEY.md), [ESP32 bench instructions](06_hardware_esp32/README.md), and [migration handoff](STREAM_PROJECT_HANDOFF.md). Pass `--db output/stream-field.sqlite` to retain corridor runs locally.
+
+---
+
 ## 🤖 AI Context & Team Handover Summary
 *(Note to Teammates & AI Assistants: Paste this entire README into your AI coding assistant so it understands our exact problem domain, GIS coordinates, existing codebase, 3-month execution roadmap, and remaining build milestones without starting from scratch.)*
 

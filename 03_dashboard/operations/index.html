@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d213b">
+  <title>STREAM | Manyata Flood Early Warning</title>
+  <link rel="stylesheet" href="/assets/vendor/leaflet.css">
+  <link rel="stylesheet" href="/assets/control.css">
+  <script src="/assets/vendor/leaflet.js" defer></script>
+  <script src="/assets/vendor/chart.umd.js" defer></script>
+  <script src="/assets/control.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="STREAM corridor overview">
+      <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span><strong>STREAM</strong><small>Flood Early Warning</small></span>
+    </a>
+    <div class="nav-area">
+      <p class="nav-label"><a href="/" style="color:inherit">← Corridor atlas</a></p>
+      <nav aria-label="Operations">
+        <a href="#overview" aria-current="page"><span class="nav-icon tiles" aria-hidden="true"></span>Overview</a>
+        <a href="#telemetry"><span class="nav-icon waves" aria-hidden="true"></span>Telemetry</a>
+        <a href="#alerts"><span class="nav-icon bell" aria-hidden="true"></span>Alerts<span id="nav-alert-count" class="nav-count" hidden></span></a>
+        <a href="#response"><span class="nav-icon route" aria-hidden="true"></span>Response</a>
+      </nav>
+    </div>
+    <div class="sidebar-foot">
+      <span class="foot-pin" aria-hidden="true"></span>
+      <div><strong>North Bengaluru</strong><small>Rachenahalli to Manyata Gate 4</small></div>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <p>Operations <span aria-hidden="true">/</span> <strong id="section-name">Overview</strong></p>
+      <div class="top-controls">
+        <span id="connection" class="connection"><i></i>Connecting</span>
+        <label class="sr-only" for="input-mode">Data source</label>
+        <select id="input-mode"><option value="simulation">Simulation</option><option value="bench">ESP32 bench</option></select>
+      </div>
+    </header>
+
+    <main class="main" aria-label="STREAM workspace">
+      <p id="app-error" class="error" role="alert" hidden></p>
+      <section id="simulation-controls" class="toolbar" aria-label="Storm simulation controls">
+        <div class="scenario-select">
+          <label for="scenario">Storm scenario</label>
+          <select id="scenario" disabled><option>Loading…</option></select>
+        </div>
+        <div class="sim-progress">
+          <div><strong id="clock">+0:00</strong><span id="checkpoint">Baseline</span></div>
+          <progress id="advance-progress" value="0" max="150" aria-label="Scenario time"></progress>
+        </div>
+        <div class="sim-actions">
+          <label class="sr-only" for="speed">Playback speed</label>
+          <select id="speed"><option value="1">1×</option><option value="5" selected>5×</option><option value="10">10×</option></select>
+          <button type="button" id="step" class="btn secondary" disabled>+30 sec</button>
+          <button type="button" id="reset" class="btn secondary" disabled title="Start a fresh run">Reset</button>
+          <button type="button" id="play" class="btn primary" disabled><span class="play-icon" aria-hidden="true"></span><span id="play-label">Run storm</span></button>
+        </div>
+      </section>
+
+      <section id="overview" class="view" aria-labelledby="overview-title">
+        <div class="page-heading">
+          <div><h1 id="overview-title">Corridor overview</h1><p>Flood monitoring from Rachenahalli Lake to Manyata Gate 4</p></div>
+          <a class="btn secondary" href="#response">Gate 4 response <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="stats" aria-label="Corridor indicators">
+          <article class="stat"><p>Fresh checkpoints</p><strong id="metric-fresh">—</strong><small>30-second observation interval</small></article>
+          <article class="stat"><p>Highest station alert</p><div class="metric-alert"><span id="metric-dot" class="status-dot unknown"></span><strong id="metric-level">—</strong></div><small id="metric-station">Waiting for readings</small></article>
+          <article class="stat"><p>Upstream warning clock</p><strong id="metric-clock">—</strong><small id="metric-clock-note">35–45 min modeled window</small></article>
+          <article class="stat"><p>Random Forest risk</p><strong id="metric-risk">—</strong><small id="metric-risk-note">Experimental · synthetic training</small></article>
+        </div>
+        <div class="overview-grid">
+          <article class="panel map-panel">
+            <header class="panel-head"><div><h2>Corridor map</h2><p>Proposed checkpoints and alert status</p></div><button type="button" id="fit-map" class="btn icon-button" aria-label="Fit map to checkpoints" title="Fit map to checkpoints">⌖</button></header>
+            <div id="map" aria-label="Map of the three proposed monitoring stations"></div>
+            <div class="map-foot"><span><i class="status-dot green"></i>Green</span><span><i class="status-dot yellow"></i>Yellow</span><span><i class="status-dot orange"></i>Orange</span><span><i class="status-dot red"></i>Red</span><span><i class="status-dot unknown"></i>Unknown</span><span><i class="line-key"></i>Checkpoint order</span><span id="route-map-key" hidden><i class="line-key route-key"></i>Modeled route</span></div>
+          </article>
+          <article class="panel chart-panel">
+            <header class="panel-head"><div><h2>Water level trends</h2><p>Observations recorded by the ingestion API</p></div><div class="switcher" aria-label="Chart measure"><button type="button" id="depth-view" aria-pressed="true">Depth</button><button type="button" id="rate-view" aria-pressed="false">Rise</button></div></header>
+            <div id="chart-legend" class="chart-legend"></div>
+            <div class="chart-wrap"><canvas id="chart" role="img" aria-label="Water level history for the three stations"></canvas></div>
+            <div class="chart-foot" id="chart-context">Scenario time · 30 seconds per observation</div>
+          </article>
+        </div>
+        <div id="station-cards" class="station-grid" aria-label="Checkpoint readings"></div>
+      </section>
+
+      <section id="telemetry" class="view" aria-labelledby="telemetry-title" hidden>
+        <div class="page-heading"><div><h1 id="telemetry-title">Checkpoint telemetry</h1><p>Depth, rate of rise, data freshness, and model inference.</p></div></div>
+        <div class="telemetry-grid">
+          <article class="panel station-detail">
+            <header class="panel-head"><div><h2>Station observations</h2><p id="telemetry-status">Waiting for readings</p></div><label class="sr-only" for="station-select">Station</label><select id="station-select"></select></header>
+            <div class="station-summary" id="telemetry-summary"></div>
+            <div class="table-scroll"><table><thead><tr><th>Observation time</th><th>Depth</th><th>Rate of rise</th></tr></thead><tbody id="reading-table"></tbody></table></div>
+          </article>
+          <div class="stack">
+            <article class="panel info-panel"><h2>Experimental risk estimate</h2><p id="risk-description">Random Forest · synthetic training data</p><div id="risk-bars" class="risk-bars"></div><p id="risk-latency" class="annotation"></p></article>
+            <article class="panel info-panel"><h2>Field input</h2><p>ESP32-class nodes use the same validation, rules, and storage as the simulator.</p><p id="device-state" class="annotation"></p><code>POST /api/readings</code><div class="detail-divider"></div><h3>Geospatial layers</h3><p>Proposed station points for field verification. The dashed link shows checkpoint order.</p><a class="text-link" href="/api/checkpoints.geojson" download="stream_checkpoints.geojson">Download checkpoint GeoJSON ↓</a></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="alerts" class="view" aria-labelledby="alerts-title" hidden>
+        <div class="page-heading"><div><h1 id="alerts-title">Alert log</h1><p>Rule decisions and the messages prepared for Telegram.</p></div><span class="source-pill" id="telegram-state">Telegram dry run</span></div>
+        <div class="two-col">
+          <article class="panel"><header class="panel-head"><div><h2>State changes</h2><p id="event-summary">Waiting for a transition</p></div></header><div id="event-list" class="event-list"></div></article>
+          <article class="panel telegram"><header class="panel-head"><div><h2>Telegram preview</h2><p>Depth, rate of rise, warning window, and action</p></div><span class="telegram-icon" aria-hidden="true">➤</span></header><div id="telegram-preview"></div><button type="button" class="btn secondary" id="send-telegram" hidden>Send selected test alert</button><p class="annotation" id="delivery-result" role="status" hidden></p></article>
+        </div>
+      </section>
+
+      <section id="response" class="view" aria-labelledby="response-title" hidden>
+        <div class="page-heading"><div><h1 id="response-title">Gate 4 response</h1><p>Test barrier, pump, and access decisions in the corridor simulation.</p></div><span class="source-pill">Simulated equipment</span></div>
+        <div class="response-grid">
+          <article class="panel gate-panel">
+            <header class="panel-head"><div><h2>Gate 4 digital twin</h2><p id="gate-station">Waiting for telemetry</p></div><span class="level-tag unknown" id="gate-level">Unknown</span></header>
+            <div class="gate-visual" aria-hidden="true"><div class="road-surface"></div><div class="gate-foot"></div><div class="gate-arm" id="arm"></div><div class="pump-visual" id="pump-visual"><i></i><i></i><i></i></div><span>GATE 4</span></div>
+            <div class="equipment-status"><div><p>Barrier</p><strong id="barrier-state">—</strong></div><div><p>Pump</p><strong id="pump-state">—</strong></div></div>
+            <p class="annotation section-padding" id="equipment-reason"></p>
+          </article>
+          <article class="panel route-panel">
+            <header class="panel-head"><div><h2>Route planner</h2><p>Gate 4 access on a modeled road graph</p></div></header>
+            <div class="route-result" id="route-result"><span class="overline" id="route-status">Waiting</span><h3 id="route-name">No route yet</h3><p id="route-time">Awaiting telemetry</p></div>
+            <div class="section-padding"><label class="checkbox"><input id="allow-alternate" type="checkbox" checked> Include modeled alternate</label><p class="annotation">Campus access and detour geometry need field verification.</p><a class="text-link" id="show-route" href="#overview">Show route layer on map ↗</a></div>
+          </article>
+          <article class="panel access-panel"><header class="panel-head"><div><h2>Security access log</h2><p id="access-description">No operator closure recorded</p></div><button type="button" class="btn secondary" id="access-action">Record closure</button></header><div id="access-log" class="log-list"></div></article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="operator-dialog">
+    <form id="operator-form">
+      <h2 id="dialog-title">Publish an access update</h2>
+      <p id="dialog-description"></p>
+      <div id="access-fields">
+        <label for="operator-name">Operator name</label><input id="operator-name" minlength="2" maxlength="45" autocomplete="off" required>
+        <label for="operator-note">Reason</label><textarea id="operator-note" minlength="8" maxlength="240" rows="3" required></textarea>
+      </div>
+      <label for="operator-code">Operator code</label><input type="password" id="operator-code" autocomplete="off" required>
+      <p id="dialog-error" class="error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" class="btn secondary" id="cancel-dialog">Cancel</button><button type="submit" class="btn primary" id="save-operator">Publish</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

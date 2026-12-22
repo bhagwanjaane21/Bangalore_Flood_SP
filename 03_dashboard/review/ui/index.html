@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STREAM — Manyata Road Status</title>
+  <link rel="stylesheet" href="/ui/review.css">
+  <script src="/ui/review.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="brand" href="#road" aria-label="STREAM road status"><span class="brand-mark" aria-hidden="true">≈</span>STREAM</a>
+      <nav aria-label="Prototype views">
+        <a href="#road">Road status</a>
+        <a href="#operator">Operator desk</a>
+        <a href="#replay">Station replay</a>
+      </nav>
+      <span class="mode"><span aria-hidden="true"></span>Review 1 simulation</span>
+    </div>
+  </header>
+  <main class="shell">
+    <p id="load-error" class="error" role="alert" hidden></p>
+    <section id="road-view" aria-labelledby="road-title">
+      <div class="heading">
+        <p class="overline">Embassy Manyata Business Park · Bengaluru</p>
+        <h1 id="road-title">Can I use L1–N5?</h1>
+        <p>Road status for the stretch from L1 junction to N5 junction.</p>
+      </div>
+      <div class="grid road-grid">
+        <div id="road-card" aria-live="polite"><p>Loading road status…</p></div>
+        <aside class="panel corridor">
+          <h2>Pilot stretch</h2>
+          <div class="road-line" aria-hidden="true"><span></span><i></i><span></span></div>
+          <div class="junctions"><span>L1 junction</span><span>N5 junction</span></div>
+          <p class="small">Schematic. Exact alignment and alternate access require a site check.</p>
+        </aside>
+      </div>
+    </section>
+    <section id="operator-view" aria-labelledby="operator-title" hidden>
+      <div class="heading">
+        <p class="overline">L1–N5 · Manyata Tech Park</p>
+        <h1 id="operator-title">Operator desk</h1>
+        <p>Record what security has observed and decide what commuters should do.</p>
+      </div>
+      <form id="unlock" class="panel unlock">
+        <h2>Unlock the operator desk</h2>
+        <p>Use the operator code printed in the demo terminal.</p>
+        <label for="operator-code">Operator code</label>
+        <div class="inline"><input id="operator-code" name="code" type="password" required autocomplete="off"><button type="submit" class="primary">Unlock</button></div>
+        <p id="unlock-error" class="error" role="alert" hidden></p>
+      </form>
+      <div id="desk" hidden>
+        <div class="grid">
+          <form id="road-form" class="panel work-panel">
+            <div class="panel-head"><h2>Record an update</h2><span class="small">Demo park security</span></div>
+            <label for="road-action">Action</label>
+            <select id="road-action" name="action" required></select>
+            <div id="evidence-field" hidden>
+              <label for="evidence">Inspection source</label>
+              <select id="evidence" name="evidence"></select>
+              <p class="small" id="evidence-detail" hidden></p>
+            </div>
+            <label for="road-note">Observation or reason</label>
+            <textarea id="road-note" name="note" rows="3" required minlength="8" maxlength="240" placeholder="What happened, and what should people do?"></textarea>
+            <div class="form-bottom"><button class="quiet" id="sample-note" type="button">Use rehearsal details</button><button class="primary" type="submit">Save update</button></div>
+            <p id="form-result" class="form-result" role="status" hidden></p>
+          </form>
+          <div class="operator-preview"><p class="overline">Commuter preview</p><div id="desk-road" aria-live="polite"></div></div>
+        </div>
+        <section class="panel history"><h2>Incident history</h2><ol id="timeline" class="timeline"></ol></section>
+      </div>
+    </section>
+    <section id="replay-view" aria-labelledby="replay-title" hidden>
+      <div class="heading">
+        <p class="overline" id="replay-date">Recorded simulation</p>
+        <h1 id="replay-title">Station replay</h1>
+        <p>Follow a rising-water scenario across three proposed monitoring stations.</p>
+      </div>
+      <div id="replay-content" hidden>
+        <div class="panel replay-panel">
+          <div class="panel-head replay-head"><div><p class="overline" id="replay-offset"></p><h2 id="replay-checkpoint"></h2></div><button type="button" class="quiet" id="replay-play">Play at 5×</button></div>
+          <div class="checkpoints" id="replay-controls" aria-label="Replay checkpoints"></div>
+          <div id="station-list" class="stations"></div>
+          <canvas id="depth-chart" role="img" aria-label="Water depth by station over the selected replay interval"></canvas>
+          <p id="replay-counts" class="small"></p>
+        </div>
+        <section class="panel previews"><div class="panel-head"><h2>Notification previews</h2><span class="small">Dry run</span></div><div id="preview-list"></div></section>
+      </div>
+    </section>
+    <footer>STREAM · Stormwater Telemetry &amp; Real-Time Early Alert Model</footer>
+  </main>
+</body>
+</html>
